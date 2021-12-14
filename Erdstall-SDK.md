@@ -4,14 +4,7 @@ The Erdstall SDK lets any client or server application interact with an Erdstall
 Erdstall can be thought of as a sub-network to the Ethereum network to increase transaction throughput, decrease costs and offer almost instant processing of transactions (unlike the seconds to minutes one has to wait for blocks to be mined on Ethereum).
 More background information can be found in the [respective README section](https://github.com/perun-network/erdstall-ts-sdk#background).
 
-## End-2-End Integration Test
-
-The SDK's tests contain an end-2-end integration test, which also serves as a user guide on how to use the SDK.
-The end-2-end test can be found in file [`src/e2e/sdk_remote_integration.spec.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/sdk_remote_integration.spec.ts).
-
-### System Overview
-
-The end-2-end test is not self-contained as it needs a running instance of an Ethereum test blockchain ([Ganache](https://github.com/trufflesuite/ganache)) and a running Erdstall operator.
+## Erdstall Architecture
 
 [[assets/erdstall-architecture.png|Erdstall Architecture]]
 
@@ -40,6 +33,13 @@ send an exit request to the operator.
 After a short waiting period, they will receive a so-called exit proof and can
 then, after waiting for a few more blocks, withdraw all assets on-chain,
 possibly minting NFTs on-chain that were previously created off-chain.
+
+## End-2-End Integration Test
+
+The SDK's tests contain an end-2-end integration test, which also serves as a user guide on how to use the SDK.
+The end-2-end test can be found in file [`src/e2e/sdk_remote_integration.spec.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/sdk_remote_integration.spec.ts).
+
+The end-2-end test is not self-contained as it needs a running instance of an Ethereum test blockchain ([Ganache](https://github.com/trufflesuite/ganache)) and a running Erdstall operator.
 
 ### Setup
 
