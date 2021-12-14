@@ -13,7 +13,33 @@ The end-2-end test can be found in file [`src/e2e/sdk_remote_integration.spec.ts
 
 The end-2-end test is not self-contained as it needs a running instance of an Ethereum test blockchain ([Ganache](https://github.com/trufflesuite/ganache)) and a running Erdstall operator.
 
-TODO: insert system diagram with a short description
+[[assets/erdstall-architecture.png|Erdstall Architecture]]
+
+At the heart of the Erdstall system lies a secure enclave program that runs
+inside a TEE (Trusted Execution Environment) like Intel SGX.
+The Erdstall operator is a server containing the TEE.
+The operator forwards messages between the Ethereum blockchain, users and the
+secure enclave and by the protocol is thus an untrusted message broker.
+The operator also deploys the Erdstall smart contracts and registers token
+contracts.
+
+When users want to enter the Erdstall system with some on-chain Ethereum assets,
+they have to deposit those assets on the Erdstall smart contract.
+The operator watches the Erdstall main contract for those deposits and forwards
+them to the secure enclave.
+Once a users has deposited tokens into the Erdstall system, they can transfer
+and trade them freely.
+
+A special case is off-chain minting. Depending on the configuration, either all
+or only white-listed users (like marketplace operators) are allowed to mint NFTs
+off-chain, in the Erdstall network. They don't need to deposit any assets prior
+to minting.
+
+When a user wants to exit the Erdstall system to the Ethereum network, they can
+send an exit request to the operator.
+After a short waiting period, they will receive a so-called exit proof and can
+then, after waiting for a few more blocks, withdraw all assets on-chain,
+possibly minting NFTs on-chain that were previously created off-chain.
 
 ### Setup
 
