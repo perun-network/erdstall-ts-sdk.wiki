@@ -36,8 +36,11 @@ possibly minting NFTs on-chain that were previously created off-chain.
 
 ## End-2-End Integration Test
 
-The SDK's tests contain an end-2-end integration test, which also serves as a user guide on how to use the SDK.
-The end-2-end test can be found in file [`src/e2e/sdk_remote_integration.spec.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/sdk_remote_integration.spec.ts).
+The SDK's tests contain an end-2-end test, which also serves as a user guide on how to use the SDK.
+The API is fully described in file [`src/e2e/sdk_actions.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/sdk_actions.ts).
+The end-2-end test harness can be found in file [`src/e2e/test_harness.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/test_harness.ts).
+It operates on the actions described in `sdk_actions.ts` and shows how to interact with Erdstall.
+The end-2-end test itself is run in the repository's CI from file [`src/e2e/sdk_e2e.spec.ts`](https://github.com/perun-network/erdstall-ts-sdk/blob/main/src/e2e/sdk_e2e.spec.ts), which just runs the test harness.
 
 The end-2-end test is not self-contained as it needs a running instance of an Ethereum test blockchain ([Ganache](https://github.com/trufflesuite/ganache)) and a running Erdstall operator.
 
